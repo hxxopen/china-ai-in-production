@@ -58,3 +58,7 @@ See [`../ledger/`](../ledger/). One table is updated over time. Corrections are 
 ## Using AI tools
 
 AI tools may be used to edit English prose and to draft short Chinese briefs in the essays. They are not used to invent evaluation scores, logs, or citations. If a number appears in this repository, it comes from a run that was performed, or from an official page on a dated visit.
+
+## Lab layout in this repository (dated 2026-12-02)
+
+The protocol above is unchanged. This repository now also holds the standing lab that executes it: `config/`, `suites/`, `rounds/`, and `scripts/`. Each coding-agent run is stored under `bakeoffs/<round-id>/`, and a local index is appended to `registry/runs.csv`. The first subject suite is `hxx-discourse-devkit`; the first round is `2026-w02-discourse-devkit`. See [`../评测体系.md`](../评测体系.md).

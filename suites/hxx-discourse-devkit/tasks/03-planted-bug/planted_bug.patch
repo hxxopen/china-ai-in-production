@@ -1,0 +1,11 @@
+--- a/src/internal/workspace/manager.go
++++ b/src/internal/workspace/manager.go
+@@ -610,7 +610,7 @@
+ 		if r < 0x20 || r == 0x7f {
+ 			return fmt.Errorf("%w: control characters are not allowed", ErrInvalidName)
+ 		}
+-		if strings.ContainsRune(`/\:*?"<>|`, r) {
++		if strings.ContainsRune(`\:*?"<>|`, r) {
+ 			return fmt.Errorf("%w: character %q is not allowed", ErrInvalidName, r)
+ 		}
+ 	}

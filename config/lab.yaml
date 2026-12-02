@@ -1,0 +1,17 @@
+# 实验室配置。本仓库既是评测体系，也是结果展示仓库。
+# 相对路径以仓库根目录为起点。
+
+timezone: Asia/Shanghai
+
+# 结果就写在本仓库
+results_repo: .
+
+# 被测项目的本地路径（不是本仓库）。请改成你机器上的实际路径。
+repos:
+  hxx-discourse-devkit: D:/work/h2x/hxxDiscourseDevKit
+
+# prepare 产生的工作副本（已在 .gitignore，不会提交）
+work_root: runs/work
+
+# collect 的本地暂存，随后会同步到 bakeoffs/<轮次>/
+local_results: runs/results

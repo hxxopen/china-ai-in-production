@@ -1,0 +1,25 @@
+# 工具与产品目录。一轮评测只引用这里的 id，不在脚本里写死产品名。
+# 新增模型或产品：在此加一条，再在对应 round.yaml 的 tools 里引用。
+
+tools:
+  - id: qoder-cn
+    name: Qoder CN
+    vendor: Alibaba Cloud
+    notes: 国内产品，原通义灵码，约 2026 年 5 月更名。不要与国际版 Qoder 混用。
+
+  - id: codebuddy
+    name: CodeBuddy
+    vendor: Tencent
+    notes: 用户现有的腾讯编程工具。记录当天默认或官方推荐模型，不要把可切换的每个模型都跑一遍，除非该轮 round.yaml 明确要求。
+
+  - id: cursor
+    name: Cursor
+    vendor: Anysphere
+    role: global-baseline
+    notes: 全球基准，不是 Cursor 专题评测对象。
+
+  - id: trae
+    name: Trae
+    vendor: ByteDance
+    optional: true
+    notes: 方法论文里的原定国内对照之一。若某轮打不开，用 CodeBuddy 替代即可。

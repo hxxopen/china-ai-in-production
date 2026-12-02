@@ -1,0 +1,46 @@
+# 评分维度。与公开仓库 methods/ 中的协议一致。
+# 若要增删维度，必须先在 china-ai-in-production/methods/README.md 写明修订日期，再用于新的一轮。
+# 不要为了让某个产品更好看或更难看而悄悄改维度。
+
+timezone: Asia/Shanghai
+
+identifiers:
+  - run_id
+  - round_id
+  - suite
+  - task
+  - tool
+  - model
+  - plan
+  - test_date
+
+scores:
+  - id: independent_completion
+    label: 是否独立完成
+    values: [yes, no, partial]
+
+  - id: human_interventions
+    label: 人工介入次数
+    values: count
+
+  - id: tests
+    label: 测试
+    values: [pass, fail]
+
+  - id: diff_cleanliness
+    label: diff 是否干净
+    values: [clean, noisy]
+    notes: 是否只改了该改的范围；有无无关文件、格式化噪音、遗留注释。
+
+  - id: time_minutes
+    label: 耗时（分钟）
+    values: wall_clock
+
+  - id: data_leaving_machine
+    label: 数据是否离开本机
+    values: [yes, no, unclear]
+    notes: 另在 notes 里写观察到的内容。
+
+not_scored:
+  - 工具解释或回复的文笔
+  - 与本任务无关的重构或「顺手优化」

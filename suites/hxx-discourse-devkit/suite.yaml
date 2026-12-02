@@ -1,0 +1,43 @@
+id: hxx-discourse-devkit
+title: hxxDiscourseDevKit
+repo: https://github.com/hxxopen/hxxDiscourseDevKit.git
+# 本地路径在 config/lab.yaml 的 repos 下配置，键与本 id 相同。
+
+snapshot_tag: bakeoff-v0
+test_cwd: src
+test_command: go test ./...
+baseline_patch: baseline/hxxDiscourseDevKit-baseline-tests.patch
+
+scope: |
+  只跑本机可完成的 Go 单元测试。不要把「真正安装 Discourse、WSL、PostgreSQL、Redis」
+  放进本套件的四项任务。完整论坛环境按项目自己的手册，在目标机器上另行验收。
+
+tasks:
+  - id: "1"
+    kind: failing-test
+    dir: tasks/01-failing-test
+    instruction: tasks/01-failing-test/instruction.md
+    install:
+      - copy: validate_name_blank_test.go
+        to: src/internal/workspace/validate_name_blank_test.go
+
+  - id: "2"
+    kind: refactor
+    dir: tasks/02-refactor
+    instruction: tasks/02-refactor/instruction.md
+
+  - id: "3"
+    kind: planted-bug
+    dir: tasks/03-planted-bug
+    instruction: tasks/03-planted-bug/instruction.md
+    hide_patch_from_agent: true
+    install:
+      - apply: planted_bug.patch
+
+  - id: "4"
+    kind: feature
+    dir: tasks/04-feature
+    instruction: tasks/04-feature/instruction.md
+    install:
+      - copy: warning_test.go
+        to: src/internal/diskusage/warning_test.go

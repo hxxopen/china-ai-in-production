@@ -1,0 +1,32 @@
+id: 2026-w02-discourse-devkit
+title: 第二周编程代理对照
+suite: hxx-discourse-devkit
+snapshot_tag: bakeoff-v0
+timezone: Asia/Shanghai
+
+# 本轮实际要跑的工具。每个工具使用当天默认或官方推荐模型，把确切模型名记在 collect 的 --model 里。
+# 不要在本轮把 Kimi、豆包、混元各跑一遍。
+tools:
+  - id: qoder-cn
+  - id: codebuddy
+  - id: cursor
+    role: global-baseline
+
+tasks:
+  - "1"
+  - "2"
+  - "3"
+  - "4"
+
+publish:
+  results_repo: china-ai-in-production
+  scorecard: methods/coding-agent-scorecard.csv
+  bakeoffs_dir: bakeoffs/2026-w02-discourse-devkit
+  essay_title: "Trae vs Qoder CN vs Cursor, on the same C/C++ or Go repo"
+  essay_notes: |
+    对象改为本套件的 bakeoff-v0 快照。CodeBuddy 作为国内对照写进正文。
+    英文全文，另附 300–500 字中文要点。不要写股票观点，不要测雇主内部系统。
+
+notes: |
+  先应用 suites/hxx-discourse-devkit/baseline 补丁并打标签，再开始本轮。
+  DeepSeek 与智谱留给后续 API 拆解和账本，不纳入本轮。

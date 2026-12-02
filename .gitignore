@@ -1,0 +1,7 @@
+
+# Local bake-off worktrees and collect staging. Published records live under bakeoffs/.
+runs/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
