@@ -195,10 +195,10 @@ index 0000000..f408317
 +	}
 +}
 diff --git a/src/internal/runtime/manager.go b/src/internal/runtime/manager.go
-index febad67..272ada0 100644
+index febad67..2eb0ab7 100644
 --- a/src/internal/runtime/manager.go
 +++ b/src/internal/runtime/manager.go
-@@ -663,28 +663,44 @@ func isWindowsInteropPath(p string) bool {
+@@ -663,28 +663,45 @@ func isWindowsInteropPath(p string) bool {
  }
  
  // ToWSLPath converts a Windows host path to its WSL2 mount path.
@@ -238,7 +238,8 @@ index febad67..272ada0 100644
 -	if strings.HasPrefix(cleaned, "/") {
 -		return cleaned, nil
 +	if strings.HasPrefix(hostPath, "/") {
-+		return filepath.Clean(hostPath), nil
++		// Use slash-oriented Clean so a Unix path stays stable on Windows.
++		return slashClean(hostPath), nil
  	}
  	return "", fmt.Errorf("无法把 %q 映射为 WSL 路径", hostPath)
  }
