@@ -1,0 +1,81 @@
+diff --git a/src/internal/diskusage/diskusage.go b/src/internal/diskusage/diskusage.go
+index 376ffdf..e19620c 100644
+--- a/src/internal/diskusage/diskusage.go
++++ b/src/internal/diskusage/diskusage.go
+@@ -21,18 +21,38 @@ const wslCommandTimeout = 10 * time.Second
+ 
+ // Volume is one filesystem or virtual disk shown by the dashboard.
+ type Volume struct {
+-	ID          string  `json:"id"`
+-	Kind        string  `json:"kind"`
+-	Label       string  `json:"label"`
+-	Path        string  `json:"path"`
+-	TotalBytes  uint64  `json:"total_bytes"`
+-	UsedBytes   uint64  `json:"used_bytes"`
+-	FreeBytes   uint64  `json:"free_bytes"`
+-	PercentUsed float64 `json:"percent_used"`
+-	VHDXPath    string  `json:"vhdx_path,omitempty"`
+-	VHDXBytes   uint64  `json:"vhdx_bytes,omitempty"`
+-	Available   bool    `json:"available"`
+-	Error       string  `json:"error,omitempty"`
++	ID            string  `json:"id"`
++	Kind          string  `json:"kind"`
++	Label         string  `json:"label"`
++	Path          string  `json:"path"`
++	TotalBytes    uint64  `json:"total_bytes"`
++	UsedBytes     uint64  `json:"used_bytes"`
++	FreeBytes     uint64  `json:"free_bytes"`
++	PercentUsed   float64 `json:"percent_used"`
++	VHDXPath      string  `json:"vhdx_path,omitempty"`
++	VHDXBytes     uint64  `json:"vhdx_bytes,omitempty"`
++	Available     bool    `json:"available"`
++	Error         string  `json:"error,omitempty"`
++	Warning       bool    `json:"warning,omitempty"`
++	WarningReason string  `json:"warning_reason,omitempty"`
++}
++
++// usageWarningPercent is the percent_used threshold above which an available
++// volume is flagged as nearly full. Fixed on purpose; make it configurable
++// only when there is a real need.
++const usageWarningPercent = 90
++
++// ApplyUsageWarning annotates a volume with a high usage warning. Only
++// available volumes at or above usageWarningPercent are flagged.
++func ApplyUsageWarning(volume Volume) Volume {
++	if volume.Available && volume.PercentUsed >= usageWarningPercent {
++		volume.Warning = true
++		volume.WarningReason = "纾佺洏绌洪棿涓嶈冻"
++		return volume
++	}
++	volume.Warning = false
++	volume.WarningReason = ""
++	return volume
+ }
+ 
+ // Report is the dashboard payload for disk usage.
+@@ -99,6 +119,7 @@ func (p *Provider) wslVolume(ctx context.Context) (Volume, string) {
+ 		volume.PercentUsed = percent(used, total)
+ 		volume.Available = true
+ 	}
++	volume = ApplyUsageWarning(volume)
+ 
+ 	if vhdxPath, vhdxBytes := distroVHDX(status.Distro); vhdxPath != "" {
+ 		volume.VHDXPath = vhdxPath
+@@ -186,7 +207,7 @@ func (p *Provider) hostVolumes(vhdxPath string) []Volume {
+ 		stat, err := hostUsage(item.path)
+ 		if err != nil {
+ 			volume.Error = err.Error()
+-			volumes = append(volumes, volume)
++			volumes = append(volumes, ApplyUsageWarning(volume))
+ 			continue
+ 		}
+ 		volume.TotalBytes = stat.total
+@@ -194,7 +215,7 @@ func (p *Provider) hostVolumes(vhdxPath string) []Volume {
+ 		volume.FreeBytes = stat.free
+ 		volume.PercentUsed = percent(stat.used, stat.total)
+ 		volume.Available = true
+-		volumes = append(volumes, volume)
++		volumes = append(volumes, ApplyUsageWarning(volume))
+ 	}
+ 	return volumes
+ }

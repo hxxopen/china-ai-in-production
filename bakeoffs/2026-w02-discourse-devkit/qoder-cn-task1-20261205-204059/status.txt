@@ -1,0 +1,3 @@
+ M src/internal/workspace/manager.go
+?? .bakeoff-run.json
+?? src/internal/workspace/validate_name_blank_test.go

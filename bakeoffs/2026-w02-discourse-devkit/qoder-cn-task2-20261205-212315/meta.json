@@ -1,0 +1,23 @@
+{
+  "run_id": "20261205-212315",
+  "round_id": "2026-w02-discourse-devkit",
+  "suite": "hxx-discourse-devkit",
+  "task": "2",
+  "tool": "qoder-cn",
+  "tool_name": "Qoder CN",
+  "model": "undisclosed",
+  "plan": "",
+  "test_date": "2026-12-05",
+  "independent_completion": "yes",
+  "human_interventions": "0",
+  "tests": "pass",
+  "diff_cleanliness": "clean",
+  "time_minutes": "5.12",
+  "data_leaving_machine": "yes",
+  "work_tree": "D:\\curProject\\h2x\\hxxSubstack\\china-ai-in-production\\runs\\work\\2026-w02-discourse-devkit\\qoder-cn-task2",
+  "results_path": "D:\\curProject\\h2x\\hxxSubstack\\china-ai-in-production\\runs\\results\\2026-w02-discourse-devkit\\qoder-cn-task2-20261205-212315",
+  "notes": "Official timing 5m07s (20:54:46 to 20:59:53 Asia/Shanghai), measured from the first command. One user round, about 21 tool-call batches (36 tool calls). Model: Qoder CN main agent only; no sub-agents, search, or image/video models; underlying model not disclosed. Tool-reported diff: 51 lines deleted, 121 added (implementation 65 + tests 56). File edits, go test/build/vet/fmt, and git status/diff/log ran locally in Git Bash; no remote code execution or file upload. One git ls-remote to https://github.com/hxxopen/hxxDiscourseDevKit.git for branch/tag hashes only; no local code uploaded and no repo content fetched. Code snippets and command output went through Qoder's model inference service, which is inherent to the product. Extracted ToWSLPath and WSLUNCPath into wslpath.go with shared UNC prefixes, plus helper tests in wslpath_test.go; existing tests stayed green.",
+  "collected_at": "2026-12-05T21:23:51.380145+08:00",
+  "head": "a80926a",
+  "test_exit": 0
+}

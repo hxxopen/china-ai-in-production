@@ -1,0 +1,28 @@
+?   	github.com/hxx/hxxDiscourseDevKit/cmd/devkitd	[no test files]
+?   	github.com/hxx/hxxDiscourseDevKit/cmd/hxxddk	[no test files]
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/api	(cached)
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/app	22.038s
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/audit	(cached)
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/backup	(cached)
+?   	github.com/hxx/hxxDiscourseDevKit/internal/cli	[no test files]
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/config	(cached)
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/diagnostics	(cached)
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/diskusage	(cached)
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/extension	(cached)
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/httpx	(cached)
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/id	(cached)
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/logging	(cached)
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/migration	(cached)
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/platform	0.836s
+?   	github.com/hxx/hxxDiscourseDevKit/internal/process	[no test files]
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/profile	(cached)
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/project	(cached)
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/runtime	13.221s
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/secret	(cached)
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/service	(cached)
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/store	(cached)
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/task	(cached)
+?   	github.com/hxx/hxxDiscourseDevKit/internal/themepreview	[no test files]
+?   	github.com/hxx/hxxDiscourseDevKit/internal/version	[no test files]
+?   	github.com/hxx/hxxDiscourseDevKit/internal/webembed	[no test files]
+ok  	github.com/hxx/hxxDiscourseDevKit/internal/workspace	(cached)

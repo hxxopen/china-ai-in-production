@@ -1,0 +1,13 @@
+diff --git a/src/internal/workspace/manager.go b/src/internal/workspace/manager.go
+index 4c5b1a7..d994a36 100644
+--- a/src/internal/workspace/manager.go
++++ b/src/internal/workspace/manager.go
+@@ -597,7 +597,7 @@ func allocateRedisDB(existing []*Workspace) (int, error) {
+ 
+ // ValidateName checks a workspace display name.
+ func ValidateName(name string) error {
+-	if name == "" {
++	if strings.TrimSpace(name) == "" {
+ 		return fmt.Errorf("%w: name is required", ErrValidation)
+ 	}
+ 	if utf8.RuneCountInString(name) > 64 {
